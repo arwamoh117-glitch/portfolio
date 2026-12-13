@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bassant Kassem | Performance Media Buyer & Content Writer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink-primary: #ff4fa3;
+      --pink-soft: #ff85c0;
+      --pink-bg: #fff0f7;
+      --blue-primary: #2563eb;
+      --blue-dark: #0f172a;
+      --blue-soft: #eff6ff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --card-bg: #ffffff;
+      --border-light: #e2e8f0;
+      --gradient-hero: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #ff4fa3 100%);
+      --gradient-accent: linear-gradient(135deg, #ff4fa3 0%, #2563eb 100%);
+      --shadow-soft: 0 12px 30px rgba(37, 99, 235, 0.08);
+      --shadow-pink: 0 12px 28px rgba(255, 79, 163, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #f8faff;
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      background: var(--gradient-accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--pink-primary);
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--gradient-hero);
+      color: #fff;
+      padding: 70px 0;
+      border-bottom-left-radius: 36px;
+      border-bottom-right-radius: 36px;
+    }
+
+    .hero-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .hero-text {
+      flex: 1;
+      max-width: 620px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.94);
+      margin-bottom: 28px;
+    }
+
+    .hero-image-wrapper {
+      flex-shrink: 0;
+      width: 320px;
+      height: 380px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      border: 4px solid rgba(255, 255, 255, 0.25);
+      background: #fff;
+    }
+
+    .hero-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-pink {
+      background: var(--pink-primary);
+      color: #fff;
+      box-shadow: var(--shadow-pink);
+    }
+
+    .btn-light {
+      background: #fff;
+      color: var(--blue-primary);
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--pink-primary);
+      background: var(--pink-bg);
+      padding: 5px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      max-width: 680px;
+      margin-bottom: 36px;
+    }
+
+    /* KPI Stats */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .kpi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--blue-primary);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .kpi-card:nth-child(even) {
+      border-top-color: var(--pink-primary);
+    }
+
+    .kpi-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--blue-primary);
+      margin-bottom: 6px;
+    }
+
+    .kpi-card:nth-child(even) .kpi-value {
+      color: var(--pink-primary);
+    }
+
+    .kpi-label {
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin-bottom: 4px;
+    }
+
+    .kpi-note {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin-bottom: 10px;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--blue-soft);
+      color: var(--blue-primary);
+      border: 1px solid #bfdbfe;
+    }
+
+    .pill.pink {
+      background: var(--pink-bg);
+      color: var(--pink-primary);
+      border-color: #fbcfe8;
+    }
+
+    /* Case Studies Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--card-bg);
+      border-radius: 20px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-soft);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    th {
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      text-align: left;
+      padding: 16px 18px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    td {
+      padding: 15px 18px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.92rem;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge-sector {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--pink-bg);
+      color: var(--pink-primary);
+    }
+
+    .badge-sector.blue {
+      background: var(--blue-soft);
+      color: var(--blue-primary);
+    }
+
+    /* Contact Section */
+    .contact-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      background: var(--blue-soft);
+      color: var(--blue-primary);
+      border: 1px solid #bfdbfe;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .contact-chip:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.12);
+    }
+
+    .contact-chip.pink {
+      background: var(--pink-bg);
+      color: var(--pink-primary);
+      border-color: #fbcfe8;
+    }
+
+    .contact-chip.pink:hover {
+      box-shadow: 0 6px 16px rgba(255, 79, 163, 0.15);
+    }
+
+    .contact-chip.whatsapp {
+      background: #ecfdf5;
+      color: #059669;
+      border-color: #a7f3d0;
+    }
+
+    .contact-chip.whatsapp:hover {
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.15);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--blue-dark);
+      color: #cbd5e1;
+      padding: 44px 0;
+      text-align: center;
+      border-top: 4px solid var(--pink-primary);
+    }
+
+    footer strong {
+      color: #fff;
+    }
+
+    /* Media Queries */
+    @media (max-width: 900px) {
+      .hero-content {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 28px;
+      }
+      .hero-text {
+        max-width: 100%;
+      }
+      .btn-group {
+        justify-content: center;
+      }
+      .hero-image-wrapper {
+        width: 260px;
+        height: 310px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">Bassant Kassem</a>
+      <nav class="nav-links">
+        <a href="#highlights">Highlights</a>
+        <a href="#experience">Experience</a>
+        <a href="#campaigns">Campaigns</a>
+        <a href="#industries">Industries</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <span class="hero-badge">Faculty of Commerce (English Section) • Media Buyer &amp; Content Writer</span>
+          <h1>Data-Driven Paid Media &amp; Persuasive Content Across Markets</h1>
+          <p>
+            Performance marketer experienced in Meta Ads and TikTok Ads, trained at Net Arabia for two months with hands-on work on UAE accounts alongside campaigns across Medical, Real Estate, Tourism, and Retail/Restaurants.
+          </p>
+          <div class="btn-group">
+            <a href="#campaigns" class="btn btn-pink">View Top Campaign Results</a>
+            <a href="#contact" class="btn btn-light">Get in Touch</a>
+          </div>
+        </div>
+        <div class="hero-image-wrapper">
+          <img src="5832651629507842257.jpg" alt="Bassant Kassem" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="highlights">
+    <div class="container">
+      <span class="section-tag">Performance Snapshot</span>
+      <h2 class="section-title">Top Verified Ad Metrics</h2>
+      <p class="section-subtitle">
+        Selected high-performing outcomes from Meta Ads campaigns, balancing conversation volume, cost efficiency, and audience reach.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value">1,688</div>
+          <div class="kpi-label">Peak Messaging Conversations</div>
+          <div class="kpi-note">4.80 EGP cost per conversation • 8,102.94 EGP spent</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">4.29 EGP</div>
+          <div class="kpi-label">Low-Cost Messaging Entry</div>
+          <div class="kpi-note">285 conversations • 29,078 reach • 1.34 frequency</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">869 Convs</div>
+          <div class="kpi-label">Arkan Regional Scaling</div>
+          <div class="kpi-note">Lower &amp; Upper Egypt split • 5.93 EGP per conversation</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">14 Leads</div>
+          <div class="kpi-label">Form Lead Generation</div>
+          <div class="kpi-note">Saudi Naba &amp; 29 OCT • 225.36 EGP per lead</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <span class="section-tag">Career &amp; Training</span>
+      <h2 class="section-title">Experience, Training &amp; Core Strengths</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Performance Media Buying (Meta &amp; TikTok Ads)</h3>
+          <p>
+            Planning, launching, and optimizing paid acquisition campaigns across Meta and TikTok. Experienced in testing Broad vs. Targeted ad sets, regional segmentation, budget allocation, frequency monitoring, and cost-per-result optimization.
+          </p>
+          <div class="pill-list">
+            <span class="pill">Meta Ads</span>
+            <span class="pill pink">TikTok Ads</span>
+            <span class="pill">Messaging Campaigns</span>
+            <span class="pill pink">Lead Forms</span>
+            <span class="pill">A/B &amp; Audience Testing</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Net Arabia Training &amp; UAE Market Exposure</h3>
+          <p>
+            Completed a 2-month practical training program at Net Arabia and worked on UAE accounts, adapting ad angles, messaging, and targeting strategies to regional market expectations.
+          </p>
+          <div class="pill-list">
+            <span class="pill pink">Net Arabia (2 Months)</span>
+            <span class="pill">UAE Accounts</span>
+            <span class="pill pink">Content Writing</span>
+            <span class="pill">Ad Copy &amp; Hooks</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="campaigns">
+    <div class="container">
+      <span class="section-tag">Campaign Breakdown</span>
+      <h2 class="section-title">Key Campaign Results</h2>
+      <p class="section-subtitle">
+        A structured overview of standout campaign snapshots across messaging, engagement, lead generation, and seasonal offers.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Campaign / Snapshot</th>
+              <th>Objective</th>
+              <th>Results</th>
+              <th>Cost / Result</th>
+              <th>Amount Spent</th>
+              <th>Key Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>High-Volume Messaging Campaign</strong></td>
+              <td>Messaging</td>
+              <td><strong>1,688</strong> conversations</td>
+              <td><strong>4.80 EGP</strong></td>
+              <td>8,102.94 EGP</td>
+              <td>78,337 reach • 2.93 frequency</td>
+            </tr>
+            <tr>
+              <td><strong>Arkan (10/11/2026) — Scaled</strong></td>
+              <td>Messaging</td>
+              <td><strong>869</strong> conversations</td>
+              <td><strong>5.93 EGP</strong></td>
+              <td>5,152.95 EGP</td>
+              <td>Lower Egypt &amp; Upper Egypt ad sets</td>
+            </tr>
+            <tr>
+              <td><strong>Arkan (10/11/2026) — Early Phase</strong></td>
+              <td>Messaging</td>
+              <td><strong>590</strong> conversations</td>
+              <td><strong>5.40 EGP</strong></td>
+              <td>3,184.05 EGP</td>
+              <td>2 ad sets • 2 ads active</td>
+            </tr>
+            <tr>
+              <td><strong>High-Reach Messaging Run</strong></td>
+              <td>Messaging</td>
+              <td><strong>997</strong> conversations</td>
+              <td><strong>6.02 EGP</strong></td>
+              <td>5,998.08 EGP</td>
+              <td>96,775 reach • 1.88 frequency</td>
+            </tr>
+            <tr>
+              <td><strong>Steady Messaging Campaigns</strong></td>
+              <td>Messaging</td>
+              <td><strong>604</strong> &amp; <strong>533</strong> convs</td>
+              <td><strong>9.65 EGP</strong> &amp; <strong>10.90 EGP</strong></td>
+              <td>5,829.73 &amp; 5,810.27 EGP</td>
+              <td>~60k reach • ~1.76–1.87 frequency</td>
+            </tr>
+            <tr>
+              <td><strong>Efficient Entry Messaging</strong></td>
+              <td>Messaging</td>
+              <td><strong>285</strong> conversations</td>
+              <td><strong>4.29 EGP</strong></td>
+              <td>1,221.81 EGP</td>
+              <td>29,078 reach • 1.34 frequency</td>
+            </tr>
+            <tr>
+              <td><strong>Saudi Naba &amp; 29 OCT</strong></td>
+              <td>Leads (Form)</td>
+              <td><strong>14</strong> leads</td>
+              <td><strong>225.36 EGP</strong></td>
+              <td>3,154.99 EGP</td>
+              <td>Broad &amp; Targeted ad sets (4 ads)</td>
+            </tr>
+            <tr>
+              <td><strong>Oven Restaurant</strong></td>
+              <td>Messaging &amp; Promos</td>
+              <td><strong>151</strong> conversations</td>
+              <td><strong>86.43 EGP</strong></td>
+              <td>13,051.45 EGP</td>
+              <td>Seasonal &amp; offer-driven ad sets</td>
+            </tr>
+            <tr>
+              <td><strong>Growth &amp; Post Engagement</strong></td>
+              <td>Follows / Engagement</td>
+              <td><strong>811</strong> follows / <strong>528</strong> eng.</td>
+              <td><strong>2.96 EGP</strong> / <strong>1.14 EGP</strong></td>
+              <td>2,400.00 / 600.00 EGP</td>
+              <td>Low-cost audience &amp; post interaction</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="industries">
+    <div class="container">
+      <span class="section-tag">Sector Versatility</span>
+      <h2 class="section-title">Industries Worked On</h2>
+      <p class="section-subtitle">
+        Tailoring copywriting and paid media funnels to match buyer intent across distinct verticals.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge-sector">Medical</span>
+          <h3 style="margin-top: 12px;">Healthcare &amp; Clinics</h3>
+          <p>Patient-focused messaging and trust-building ad copy designed to drive direct inquiries and consultations.</p>
+        </div>
+        <div class="card">
+          <span class="badge-sector blue">Real Estate</span>
+          <h3 style="margin-top: 12px;">Property &amp; Developments</h3>
+          <p>Audience segmentation and lead-focused campaigns highlighting location value, offers, and project positioning.</p>
+        </div>
+        <div class="card">
+          <span class="badge-sector">Tourism &amp; Hospitality</span>
+          <h3 style="margin-top: 12px;">Travel &amp; Experiences</h3>
+          <p>Visual storytelling and persuasive hooks crafted to spark travel interest and direct booking/inquiry conversations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="container">
+      <span class="section-tag">Academic Foundation</span>
+      <h2 class="section-title">Education &amp; Specialized Training</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Bachelor of Commerce — English Section</h3>
+          <p>
+            Strong commercial, analytical, and business communication foundation in English, supporting data interpretation, campaign cost evaluation, and market positioning.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Content Writing &amp; Digital Marketing Training</h3>
+          <p>
+            Formal study in content writing paired with a 2-month training at Net Arabia and real campaign execution across Meta Ads, TikTok Ads, and regional markets including the UAE.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <span class="section-tag">Let's Connect</span>
+      <h2 class="section-title">Get in Touch</h2>
+      <div class="contact-box">
+        <div>
+          <h3 style="font-size: 1.35rem; font-weight: 800; color: var(--blue-dark); margin-bottom: 6px;">
+            Ready to Scale Your Paid Campaigns?
+          </h3>
+          <p style="color: var(--text-muted); max-width: 480px;">
+            Reach out directly via WhatsApp, phone call, LinkedIn, or Facebook to discuss performance marketing and content opportunities.
+          </p>
+        </div>
+        <div class="contact-links">
+          <a href="https://wa.me/201096097597" target="_blank" rel="noopener noreferrer" class="contact-chip whatsapp">
+            💬 WhatsApp: 01096097597
+          </a>
+          <a href="tel:+201096097597" class="contact-chip pink">
+            📞 Call: 01096097597
+          </a>
+          <a href="https://www.linkedin.com/in/bassant-kassem-b73a1b38a?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="contact-chip">
+            💼 LinkedIn
+          </a>
+          <a href="https://www.facebook.com/share/14vs8CsHnGi/" target="_blank" rel="noopener noreferrer" class="contact-chip pink">
+            📘 Facebook
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p><strong>Bassant Kassem</strong> • Performance Media Buyer &amp; Content Writer</p>
+      <p style="font-size: 0.85rem; margin-top: 8px; color: #94a3b8;">
+        © 2026 Bassant Kassem. All Rights Reserved.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
